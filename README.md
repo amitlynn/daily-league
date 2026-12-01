@@ -1,4 +1,4 @@
-# ליגת המשחקים היומיים
+# The Daily Grind
 
 Static site (GitHub Pages) + Supabase (project `daily-games-league`).
 

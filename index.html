@@ -3,35 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ליגת המשחקים היומיים</title>
-<meta name="theme-color" content="#0f1222">
+<title>The Daily Grind</title>
+<meta name="description" content="The Daily Grind – ליגה בין חברים במשחקים היומיים">
+<meta name="theme-color" content="#0b0d1a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="The Daily Grind 🏆">
+<meta property="og:description" content="בוא תתחרה איתנו במשחקים היומיים">
+<meta property="og:image" content="icons/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="top">
-  <div class="brand">🏆 <span>ליגת היומיים</span></div>
-  <div id="me-chip" class="me-chip"></div>
+  <a class="brand" href="#today"><span class="logo">🏆</span><span dir="ltr">The Daily Grind</span></a>
+  <div class="row"><button id="theme" class="themebtn" onclick="toggleTheme()" aria-label="מצב תאורה">☀️</button><div id="me-chip" class="me-chip"></div></div>
 </header>
-<main id="app"><div class="loading">טוען…</div></main>
-<button id="fab" class="fab hidden" aria-label="הוסף תוצאה">＋</button>
-<nav id="nav" class="nav hidden">
-  <a href="#today" data-r="today"><b>📅</b>היום</a>
-  <a href="#rank" data-r="rank"><b>📊</b>דירוג</a>
-  <a href="#records" data-r="records"><b>🥇</b>שיאים</a>
-  <a href="#players" data-r="players"><b>👥</b>שחקנים</a>
-  <a href="#me" data-r="me"><b>⚙️</b>אני</a>
-</nav>
+<main id="app">
+  <div class="skel"><div></div><div></div><div></div><div></div></div>
+</main>
+<button id="fab" class="fab hidden" aria-label="הוסף תוצאה"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<nav id="nav" class="nav hidden"></nav>
 <div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
 <div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=3"></script>
-<script src="stats.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=5"></script>
+<script src="stats.js?v=5"></script>
+<script src="parse.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
