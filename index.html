@@ -7,7 +7,7 @@
 <meta name="description" content="The Daily Grind – ליגה בין חברים במשחקים היומיים">
 <meta name="theme-color" content="#0b0d1a">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:title" content="The Daily Grind 🏆">
@@ -15,11 +15,11 @@
 <meta property="og:image" content="icons/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#today"><span class="logo">🏆</span><span dir="ltr">The Daily Grind</span></a>
+  <a class="brand" href="#today"><img class="logo" src="icons/logo.svg" alt=""><span dir="ltr">The Daily Grind</span></a>
   <div class="row"><button id="theme" class="themebtn" onclick="toggleTheme()" aria-label="מצב תאורה">☀️</button><div id="me-chip" class="me-chip"></div></div>
 </header>
 <main id="app">
@@ -30,9 +30,9 @@
 <div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
 <div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=7"></script>
-<script src="stats.js?v=7"></script>
-<script src="parse.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="stats.js?v=8"></script>
+<script src="parse.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

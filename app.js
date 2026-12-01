@@ -134,7 +134,7 @@ const pickerValue = root => [...root.querySelectorAll(".gp input:checked")].map(
 function viewWelcome() {
   let av = AVATARS[Math.floor(Math.random() * AVATARS.length)];
   $("#app").innerHTML = `
-  <div class="hero"><div class="logo-big">🏆</div><h1>The Daily Grind</h1>
+  <div class="hero"><img class="logo-big" src="icons/logo.svg" alt=""><h1>The Daily Grind</h1>
   <p class="muted">משחקים את המשחקים היומיים, מעלים תוצאה, ומתחרים בחברים.</p></div>
   <div class="steps"><div><b>1</b>בוחרים שם ומשחקים</div><div><b>2</b>כל יום מעלים תוצאה + צילום</div><div><b>3</b>טבלאות, סטריקים ושיאים</div></div>
   <div class="card">
@@ -215,7 +215,7 @@ function whatsNew() {
     ["🏅", "תגים, גרפים והיכל הבושה", "17 תגים לאסוף, גרף אישי לכל משחק, והתוצאות הכי גרועות 💀"],
     ["🎉", "קונפטי", "כשמסיימים את כל המשחקים או לוקחים מקום ראשון"]
   ];
-  $("#sheet").innerHTML = `<div class="wn-head"><div class="logo-big">🏆</div><div class="wn-v">גרסה חדשה</div><h1 dir="ltr">The Daily Grind 1.2</h1><p class="muted">הנה מה שחדש:</p></div>
+  $("#sheet").innerHTML = `<div class="wn-head"><img class="logo-big" src="icons/logo.svg" alt=""><div class="wn-v">גרסה חדשה</div><h1 dir="ltr">The Daily Grind 1.2</h1><p class="muted">הנה מה שחדש:</p></div>
     <div class="wn-list">${items.map(([i, t, d]) => `<div class="wn"><span>${i}</span><div><b>${t}</b><div class="muted small">${d}</div></div></div>`).join("")}</div>
     <button class="btn block big" id="wnok">יאללה, בואו נשחק 🚀</button>`;
   $("#modal").classList.remove("hidden");
