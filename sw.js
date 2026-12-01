@@ -1,10 +1,8 @@
-// Network-first service worker (keeps app installable, always fresh)
-const CACHE = "dg-v8";
-const SHELL = ["./", "index.html", "style.css", "app.js", "stats.js", "parse.js", "config.js", "manifest.webmanifest", "icons/icon-192.png"];
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
-self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
-self.addEventListener("fetch", e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
-});
+// The app moved to /the-daily-grind/. This worker removes itself and reloads open pages.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", e => e.waitUntil(
+  caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("dg-")).map(k => caches.delete(k))))
+    .then(() => self.registration.unregister())
+    .then(() => self.clients.matchAll())
+    .then(cs => cs.forEach(c => c.navigate(c.url)))
+));

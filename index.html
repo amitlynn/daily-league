@@ -3,36 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Daily Grind</title>
-<meta name="description" content="The Daily Grind – ליגה בין חברים במשחקים היומיים">
+<title>The Daily Grind עבר לכתובת חדשה</title>
 <meta name="theme-color" content="#0b0d1a">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="robots" content="noindex">
 <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta property="og:title" content="The Daily Grind 🏆">
-<meta property="og:description" content="בוא תתחרה איתנו במשחקים היומיים">
-<meta property="og:image" content="icons/icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="canonical" href="https://amitlynn.github.io/the-daily-grind/">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Rubik,system-ui,sans-serif;color:#f1f2ff;padding:24px;
+background:radial-gradient(900px 500px at 80% -10%,#2a1f6b,transparent),radial-gradient(700px 400px at -10% 110%,#0e5a4a88,transparent),#0b0d1a}
+.box{max-width:420px;width:100%;text-align:center}
+img{display:block;margin:0 auto;width:110px;height:110px;border-radius:30px;box-shadow:0 14px 50px #7c5cff77}
+.tag{display:inline-block;margin-top:18px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:#7c5cff33;color:#c4b5ff}
+h1{font-size:30px;margin:10px 0 6px;font-weight:900}
+p{color:#9aa1c7;line-height:1.6;margin:0 0 22px}
+.url{direction:ltr;display:inline-block;background:#151935;border:1px solid #262c55;border-radius:10px;padding:6px 10px;color:#2ee6b0;font-weight:700;margin-bottom:22px}
+a.btn{display:block;text-decoration:none;color:#fff;font-weight:700;font-size:17px;padding:16px;border-radius:16px;margin-bottom:10px}
+.p{background:linear-gradient(135deg,#7c5cff,#2ee6b0);box-shadow:0 8px 26px #7c5cff55}
+.s{background:#151935;border:1px solid #262c55}
+small{display:block;color:#6f76a5;margin-top:14px;line-height:1.5}
+</style>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#today"><img class="logo" src="icons/logo.svg" alt=""><span dir="ltr">The Daily Grind</span></a>
-  <div class="row"><button id="theme" class="themebtn" onclick="toggleTheme()" aria-label="מצב תאורה">☀️</button><div id="me-chip" class="me-chip"></div></div>
-</header>
-<main id="app">
-  <div class="skel"><div></div><div></div><div></div><div></div></div>
-</main>
-<button id="fab" class="fab hidden" aria-label="הוסף תוצאה"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-<nav id="nav" class="nav hidden"></nav>
-<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
-<div id="toast" class="toast hidden"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=8"></script>
-<script src="stats.js?v=8"></script>
-<script src="parse.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<div class="box">
+  <img src="icons/logo.svg" alt="">
+  <div class="tag">עברנו דירה 🚚</div>
+  <h1 dir="ltr">The Daily Grind</h1>
+  <p>האפליקציה עברה לכתובת חדשה.<br>המשתמש שלך וכל התוצאות מחכים לך שם.</p>
+  <div class="url">amitlynn.github.io/the-daily-grind</div>
+  <a class="btn p" id="install" href="https://amitlynn.github.io/the-daily-grind/?install=1">📲 התקן לטלפון</a>
+  <a class="btn s" id="open" href="https://amitlynn.github.io/the-daily-grind/">🌐 פתח באינטרנט</a>
+  <small>הכתובת הישנה כבר לא פעילה.<br>אם היא במסך הבית שלך – מחק אותה והתקן את החדשה.</small>
+</div>
+<script>
+if (location.hash) document.querySelectorAll("a.btn").forEach(a => a.href += location.hash);
+// remove the old app's offline worker and cache
+if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { if (r.scope.includes("/daily-league/")) r.unregister(); })).catch(() => {});
+if (window.caches) caches.keys().then(ks => ks.filter(k => k.startsWith("dg-")).forEach(k => caches.delete(k))).catch(() => {});
+</script>
 </body>
 </html>
