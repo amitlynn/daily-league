@@ -75,7 +75,7 @@ async function fetchAll(table, cols, order) {
 async function loadAll() {
   const [g, p, res] = await Promise.all([
     sb.from("games").select("*").eq("active", true).order("sort_order"),
-    sb.from("players").select("id,name,avatar,created_at").order("created_at"),
+    sb.from("players").select("id,name,avatar,created_at,games_confirmed_at").order("created_at"),
     fetchAll("results", "id,player_id,game_id,play_date,score,top_pct,proof_url,created_at", "play_date")
   ]);
   if (g.error) throw g.error; if (p.error) throw p.error;
@@ -112,11 +112,13 @@ const routes = { today: viewToday, tables: viewTables, wrapped: viewWrapped, rec
 function render() {
   if (!state.loaded) return;
   if (!state.me) { $("#nav").classList.add("hidden"); $("#fab").classList.add("hidden"); $("#me-chip").innerHTML = ""; return viewWelcome(); }
+  if (!state.pmap[state.me.id].games_confirmed_at) { $("#nav").classList.add("hidden"); $("#fab").classList.add("hidden"); return viewChooseGames(); }
   $("#nav").classList.remove("hidden"); $("#fab").classList.remove("hidden");
   $("#me-chip").innerHTML = `<a href="#player/${state.me.id}">${esc(state.me.avatar)} ${esc(state.me.name)}</a>`;
   const [r, arg] = (location.hash.slice(1) || "today").split("/");
   const tab = r === "player" || r === "players" ? "tables" : r;
   $$(".nav a").forEach(a => a.classList.toggle("on", a.dataset.r === tab));
+  setTimeout(whatsNew, 400);
   try { (routes[r] || viewToday)(arg ? decodeURIComponent(arg) : undefined); }
   catch (e) { console.error(e); $("#app").innerHTML = `<div class="loading">משהו נשבר 😕<br><span class="small">${esc(e.message)}</span><br><br><button class="btn" onclick="location.reload()">רענן</button></div>`; }
 }
@@ -168,6 +170,56 @@ function viewWelcome() {
     if (error) return toast(errMsg(error), 1);
     saveMe(data); await refresh(); location.hash = "#today"; toast("התחברת בתור " + data.name);
   };
+}
+
+/* ---------- first visit after update: choose games ---------- */
+function viewChooseGames() {
+  const me = state.me;
+  $("#me-chip").innerHTML = `${esc(me.avatar)} ${esc(me.name)}`;
+  const cur = myGames(me.id);
+  const sel = new Set((cur.length ? cur : state.games).map(g => g.id));
+  $("#app").innerHTML = `
+  <div class="hero"><div class="logo-big">🎮</div><h1>היי ${esc(me.name)}!</h1>
+  <p class="muted">האתר התחדש 🎉 קודם כל – אילו משחקים אתה משחק?</p></div>
+  <div class="card">
+    <p class="small top0">• משחק שבחרת ולא העלית לו תוצאה עד סוף היום = נספר כתוצאה הכי גרועה.<br>• משחק שלא בחרת לא נספר לך בכלל.<br>• העונש מתחיל רק ממחר. אפשר לשנות בכל רגע ב"אני".</p>
+    <div id="gpk">${gamePicker(sel)}</div>
+    <div style="height:14px"></div>
+    <button class="btn block big" id="cg">שמור והמשך</button>
+  </div>`;
+  bindPicker($("#gpk"));
+  $("#cg").onclick = async () => {
+    const gl = pickerValue($("#gpk")); if (!gl.length) return toast("בחר לפחות משחק אחד", 1);
+    if (preview()) return;
+    $("#cg").disabled = true;
+    const { error } = await sb.rpc("set_my_games", { p_id: me.id, p_secret: me.secret, p_games: gl });
+    if (error) { $("#cg").disabled = false; return toast(errMsg(error), 1); }
+    await refresh(); location.hash = "#today"; toast("נשמר ✓ בהצלחה!");
+  };
+}
+
+/* ---------- what's new (once per version per device) ---------- */
+const VERSION = "1.2";
+function whatsNew() {
+  try { if (localStorage.getItem("dg_seen") === VERSION) return; } catch { return; }
+  if (!$("#modal").classList.contains("hidden")) return;
+  const items = [
+    ["🏆", "שם חדש: The Daily Grind", "עיצוב חדש לגמרי, עם מצב בהיר וכהה (☀️/🌙 למעלה)"],
+    ["🏛️", "משחקים חדשים", "Eraly ו-Wordle נוספו לליגה"],
+    ["🎮", "המשחקים שלי", "כל אחד בוחר מה הוא משחק. משחק מהרשימה שלא הועלה = נספר כתוצאה הכי גרועה 😈"],
+    ["📊", "טבלאות חדשות", "טבלה לכל משחק לפי ממוצע נקודות, וטבלה כללית של מי משחק הכי הרבה"],
+    ["📋", "הדבקת טקסט שיתוף", "מעתיקים את התוצאה מהמשחק – והניקוד מתמלא לבד"],
+    ["🔥", "ריאקשנים וטראש טוק", "לוחצים על תוצאה של חבר ומגיבים"],
+    ["⏳", "מי עוד לא שיחק", "רואים מי חסר היום ושולחים תזכורת לקבוצה"],
+    ["⭐", "סיכום שבועי", "Wrapped של השבוע: אלופים, מלך הנפח ומי הבריז"],
+    ["🏅", "תגים, גרפים והיכל הבושה", "17 תגים לאסוף, גרף אישי לכל משחק, והתוצאות הכי גרועות 💀"],
+    ["🎉", "קונפטי", "כשמסיימים את כל המשחקים או לוקחים מקום ראשון"]
+  ];
+  $("#sheet").innerHTML = `<div class="wn-head"><div class="logo-big">🏆</div><div class="wn-v">גרסה חדשה</div><h1 dir="ltr">The Daily Grind 1.2</h1><p class="muted">הנה מה שחדש:</p></div>
+    <div class="wn-list">${items.map(([i, t, d]) => `<div class="wn"><span>${i}</span><div><b>${t}</b><div class="muted small">${d}</div></div></div>`).join("")}</div>
+    <button class="btn block big" id="wnok">יאללה, בואו נשחק 🚀</button>`;
+  $("#modal").classList.remove("hidden");
+  $("#wnok").onclick = () => { try { localStorage.setItem("dg_seen", VERSION); } catch {} closeModal(); confetti(); };
 }
 
 /* ---------- reactions ---------- */
@@ -391,7 +443,7 @@ function viewMe() {
   const mine = state.results.filter(r => r.player_id === me.id).sort((a, b) => b.play_date.localeCompare(a.play_date));
   const sel = new Set(myGames(me.id).map(g => g.id));
   $("#app").innerHTML = `<h2>הפרופיל שלי</h2>
-  <div class="card"><h3>🎮 המשחקים שלי</h3><p class="muted small top0">משחק ברשימה שלא העלית עד סוף היום = נספר כתוצאה הכי גרועה. שינוי חל מהיום והלאה.</p>
+  <div class="card"><h3>🎮 המשחקים שלי</h3><p class="muted small top0">משחק ברשימה שלא העלית עד סוף היום = נספר כתוצאה הכי גרועה. על משחק שהוספת, העונש מתחיל ממחר.</p>
     <div id="gpk">${gamePicker(sel)}</div><div style="height:10px"></div><button class="btn block" id="saveg">שמור משחקים</button></div>
   <div class="card"><label class="top0">שם</label><input id="nm" value="${esc(me.name)}" maxlength="20">
     <label>אווטאר</label><div class="avatars" id="avs">${AVATARS.map(a => `<button data-a="${a}" class="${a === av ? "on" : ""}">${a}</button>`).join("")}</div>
